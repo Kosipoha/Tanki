@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151d" />
+    <title>Tanki Duel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">TD</span>
+          <span>TANKI DUEL</span>
+        </div>
+        <div id="status" class="status">В главном меню</div>
+        <button id="soundButton" class="sound-button" type="button" aria-label="Выключить звук">ЗВУК: ВКЛ</button>
+      </header>
+
+      <section id="menu" class="menu">
+        <div class="hero">
+          <p class="eyebrow">2 PLAYER ARENA</p>
+          <h1>Позиция.<br />Прицел.<br /><em>Выстрел.</em></h1>
+          <p class="subtitle">Случайные карты, разрушимые стены и быстрые дуэли один на один.</p>
+        </div>
+
+        <div class="mode-grid">
+          <button id="localButton" class="mode-card">
+            <span class="mode-number">01</span>
+            <div>
+              <h2>Локальная дуэль</h2>
+              <p>Два танка на одном экране</p>
+            </div>
+            <span class="arrow">→</span>
+          </button>
+
+          <button id="onlineButton" class="mode-card">
+            <span class="mode-number">02</span>
+            <div>
+              <h2>Онлайн дуэль</h2>
+              <p>Создай комнату или войди по коду</p>
+            </div>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="bonus-guide" aria-label="Описание бонусов">
+          <h2>Бонусы</h2>
+          <div class="bonus-list">
+            <div class="bonus-item">
+              <span class="bonus-icon repair">+</span>
+              <div>
+                <strong>Ремонт</strong>
+                <small>Восстанавливает 1 единицу HP</small>
+              </div>
+            </div>
+            <div class="bonus-item">
+              <span class="bonus-icon shield">Щ</span>
+              <div>
+                <strong>Щит</strong>
+                <small>Защищает от попаданий на 5 секунд</small>
+              </div>
+            </div>
+            <div class="bonus-item">
+              <span class="bonus-icon speed">S</span>
+              <div>
+                <strong>Скорость</strong>
+                <small>Ускоряет танк на 7 секунд</small>
+              </div>
+            </div>
+            <div class="bonus-item">
+              <span class="bonus-icon shotgun">Д</span>
+              <div>
+                <strong>Дробовик</strong>
+                <small>3 пули веером на 7 секунд</small>
+              </div>
+            </div>
+            <div class="bonus-item">
+              <span class="bonus-icon double">2</span>
+              <div>
+                <strong>Двойной выстрел</strong>
+                <small>Запускает 2 пули подряд на 7 секунд</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="onlinePanel" class="online-panel hidden">
+          <label>
+            Управление
+            <select id="onlineControls">
+              <option value="wasd">WASD + пробел</option>
+              <option value="arrows">Стрелки + пробел</option>
+            </select>
+          </label>
+          <label>
+            Код комнаты
+            <input id="roomCode" maxlength="6" placeholder="Например: Q7K2LM" autocomplete="off" />
+          </label>
+          <div class="online-actions">
+            <button id="createRoom" class="secondary">Создать</button>
+            <button id="joinRoom" class="primary">Войти</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameSection" class="game-section hidden">
+        <div class="hud">
+          <div class="player-hud left">
+            <span id="p1Name">ИГРОК 1</span>
+            <div id="p1Hp" class="hp"></div>
+          </div>
+          <div class="score">
+            <span id="p1Score">0</span>
+            <span class="divider">:</span>
+            <span id="p2Score">0</span>
+          </div>
+          <div class="player-hud right">
+            <span id="p2Name">ИГРОК 2</span>
+            <div id="p2Hp" class="hp"></div>
+          </div>
+        </div>
+        <div id="gameCanvasWrap" class="game-canvas-wrap">
+          <canvas id="gameCanvas" width="928" height="544"></canvas>
+          <div id="reloadCursor" class="reload-cursor" aria-hidden="true"></div>
+        </div>
+        <div class="game-footer">
+          <span id="controlsHint">WASD / ПРОБЕЛ · СТРЕЛКИ / ENTER</span>
+          <button id="exitButton" class="text-button">В меню</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
